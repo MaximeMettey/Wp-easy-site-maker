@@ -1,0 +1,57 @@
+/**
+ * Admin Styles
+ *
+ * @package EasySite_Builder
+ */
+
+.esb-admin-notice {
+    background: white;
+    border-left: 4px solid #3b82f6;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+.esb-admin-notice h3 {
+    margin: 0 0 0.5rem;
+}
+
+.esb-admin-panel {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.esb-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.esb-preset-card {
+    border: 1px solid #ddd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.3s;
+}
+
+.esb-preset-card:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+}
+
+.esb-preset-card h3 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+.esb-preset-card p {
+    color: #64748b;
+    margin-bottom: 1rem;
+}
+
+.esb-apply-preset {
+    width: 100%;
+}

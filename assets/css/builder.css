@@ -1,0 +1,463 @@
+/**
+ * Visual Builder Styles
+ *
+ * @package EasySite_Builder
+ */
+
+/* ===================================
+   Builder Toolbar
+   =================================== */
+.esb-builder-toolbar {
+    position: fixed;
+    top: 32px;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: white;
+    padding: 1rem 2rem;
+    z-index: 9999;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.esb-toolbar-left,
+.esb-toolbar-right {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.esb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.esb-btn:hover {
+    background: #2563eb;
+    transform: translateY(-1px);
+    color: white;
+}
+
+.esb-btn .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.esb-save-btn {
+    background: #10b981;
+}
+
+.esb-save-btn:hover {
+    background: #059669;
+}
+
+.esb-save-btn.esb-has-changes {
+    animation: pulse 2s infinite;
+}
+
+.esb-exit-btn {
+    background: #6b7280;
+}
+
+.esb-exit-btn:hover {
+    background: #4b5563;
+}
+
+.esb-preview-btn {
+    background: #8b5cf6;
+}
+
+.esb-preview-btn:hover {
+    background: #7c3aed;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* ===================================
+   Builder Canvas
+   =================================== */
+.esb-builder-canvas {
+    margin-top: 140px;
+    padding: 2rem 0;
+    min-height: calc(100vh - 140px);
+    background: #f1f5f9;
+}
+
+.esb-blocks-container {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.esb-empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 0.5rem;
+    margin: 0 2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.esb-empty-state p {
+    color: #6b7280;
+    font-size: 1.125rem;
+}
+
+/* ===================================
+   Block Wrapper & Controls
+   =================================== */
+.esb-block-wrapper {
+    position: relative;
+    margin-bottom: 1.5rem;
+    transition: all 0.3s;
+}
+
+.esb-block-wrapper:hover {
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.esb-block-wrapper.esb-modified {
+    box-shadow: 0 0 0 2px #f59e0b;
+}
+
+.esb-block-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    display: none;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.esb-block-wrapper:hover .esb-block-controls {
+    display: flex;
+}
+
+.esb-block-control {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: white;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.esb-block-control:hover {
+    background: #3b82f6;
+    color: white;
+    transform: scale(1.1);
+}
+
+.esb-block-control .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.esb-delete-block:hover {
+    background: #ef4444;
+}
+
+.esb-move-block {
+    cursor: move;
+}
+
+.esb-block.esb-editing {
+    outline: 3px dashed #3b82f6;
+    outline-offset: 4px;
+}
+
+/* ===================================
+   Sortable Ghost
+   =================================== */
+.esb-ghost {
+    opacity: 0.4;
+    background: #e0e7ff;
+}
+
+/* ===================================
+   Modal Styles
+   =================================== */
+.esb-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.esb-modal-content {
+    background: white;
+    border-radius: 0.5rem;
+    max-width: 900px;
+    width: 100%;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.esb-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.esb-modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.esb-modal-close {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.25rem;
+    transition: all 0.2s;
+}
+
+.esb-modal-close:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+.esb-modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* ===================================
+   Block Types Grid
+   =================================== */
+.esb-block-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.esb-block-type {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.esb-block-type:hover {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.esb-block-type .dashicons {
+    font-size: 2rem;
+    width: 2rem;
+    height: 2rem;
+}
+
+/* ===================================
+   Presets Grid
+   =================================== */
+.esb-presets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.esb-preset-option {
+    padding: 1.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+}
+
+.esb-preset-option:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-color: #3b82f6;
+}
+
+.esb-preset-option h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.esb-preset-option p {
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.esb-btn-primary {
+    background: #3b82f6;
+    width: 100%;
+}
+
+.esb-btn-primary:hover {
+    background: #2563eb;
+}
+
+/* ===================================
+   Loader
+   =================================== */
+#esb-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.esb-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===================================
+   Notices
+   =================================== */
+.esb-notice {
+    position: fixed;
+    top: 120px;
+    right: 2rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 99999;
+    transform: translateX(400px);
+    transition: transform 0.3s;
+    max-width: 400px;
+}
+
+.esb-notice.esb-notice-show {
+    transform: translateX(0);
+}
+
+.esb-notice-success {
+    border-left: 4px solid #10b981;
+    color: #065f46;
+}
+
+.esb-notice-error {
+    border-left: 4px solid #ef4444;
+    color: #991b1b;
+}
+
+.esb-notice-info {
+    border-left: 4px solid #3b82f6;
+    color: #1e40af;
+}
+
+/* ===================================
+   Responsive
+   =================================== */
+@media (max-width: 768px) {
+    .esb-builder-toolbar {
+        top: 46px;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .esb-toolbar-left,
+    .esb-toolbar-right {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .esb-builder-canvas {
+        margin-top: 200px;
+    }
+
+    .esb-block-types-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+
+    .esb-presets-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   Animation
+   =================================== */
+.esb-block {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.esb-block.esb-animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.esb-builder-active .esb-block {
+    opacity: 1;
+    transform: translateY(0);
+}
